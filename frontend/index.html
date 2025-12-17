@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Django CRUD Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Django CRUD Items</h1>
+
+      <section class="card">
+        <h2 id="form-title">Create / Edit Item</h2>
+        <form id="item-form">
+          <input type="hidden" id="item-id" />
+
+          <div class="field">
+            <label for="title">Title<span class="required">*</span></label>
+            <input type="text" id="title" required />
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" rows="3"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <input type="text" id="category" />
+          </div>
+
+          <div class="field checkbox-field">
+            <label for="is_active">
+              <input type="checkbox" id="is_active" checked />
+              Active
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="save-btn">Save</button>
+            <button type="button" id="cancel-edit-btn" class="secondary">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+        <div id="message" class="message"></div>
+      </section>
+
+      <section class="card">
+        <h2>Items</h2>
+        <table id="items-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Active</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="empty-state" class="empty-state">No items yet.</div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
